@@ -113,3 +113,8 @@ test('article-aware rewrites avoid duplicate articles and retain definite wordin
   assert.equal(r.rows[1].parent,'The patient had the stuffy nose.');
   assert.equal(r.rows[2].parent,'An X-ray image was done.');
 });
+test('compound clinical terms are rewritten as complete phrases',()=>{
+  const r=createLocalResult('The laboratory assessed hemoglobin concentration.\nThe patient described intermittent dyspnea.');
+  assert.equal(r.rows[0].kid,'The lab checked the amount of hemoglobin in the sample.');
+  assert.equal(r.rows[1].kid,'The person described feeling out of breath at times.');
+});

@@ -2,6 +2,8 @@
 
 ### Medical notes, made clearer.
 
+**Live website:** [Launch ClarityCare](https://tamerqasem.github.io/claritycare/) — open directly in your browser, no download, account, or API key required.
+
 ClarityCare is an educational health-literacy prototype that turns English hospital discharge notes and lab descriptions into two source-grounded explanations: a plain-English version for parents and an approachable version for children, with illustrative metaphors.
 
 It is not a clinical decision-making tool. It does not diagnose, interpret personal lab results, recommend treatment, or certify medical accuracy. Use fictional or de-identified examples only. Always review explanations against original instructions with a healthcare professional.
@@ -17,7 +19,17 @@ It is not a clinical decision-making tool. It does not diagnose, interpret perso
 - **Interactive workflow:** paste text, upload a UTF-8 .txt file, choose a fictional sample, copy a view, or download a text report.
 - **Privacy-first:** local notes remain in browser memory; no analytics, account system, or persistence.
 
-## Quick start (no API key required)
+## How to use the live website
+
+1. Open [ClarityCare](https://tamerqasem.github.io/claritycare/).
+2. Try a fictional sample, paste a synthetic/de-identified note, or upload a .txt file.
+3. Click **Simplify note**.
+4. Switch between **For parents**, **For kids**, and **Source check**.
+5. Copy an explanation or download the complete report.
+
+The live app uses local glossary mode. Optional AI assistance is available when running the Python server on your own computer.
+
+## Run locally (optional)
 
 Requirements: Python 3.10+ and a modern browser. Node.js 20+ is only needed for JavaScript tests.
 
@@ -33,11 +45,9 @@ Open **http://127.0.0.1:8000** in a browser. A fictional sample is loaded automa
 
 Change the port with `python3 server.py --port 8080`. Stop with Ctrl+C.
 
-### Live demo
+### GitHub Pages deployment
 
-The local glossary can run entirely as a static site on GitHub Pages. To deploy this repository, open **Settings → Pages**, choose **Deploy from a branch**, then select `main` and `/ (root)`. After GitHub builds it, the demo is available at:
-
-**https://tamerqasem.github.io/claritycare/**
+The live website is already deployed on GitHub Pages from the `main` branch and repository root. The local glossary runs entirely in the browser. Future pushes to `main` trigger automatic redeployment.
 
 GitHub Pages serves only static files. The optional AI backend is not hosted there. Do not add API keys to frontend code or repository secrets for the static demo.
 
@@ -116,7 +126,7 @@ python -m unittest discover -s tests -p "test_*.py" -v
 npm run eval
 ```
 
-The initial local verification produced **34 passing JavaScript tests and 11 passing Python tests**. The evaluation used 20 manually labeled, invented lines (15 required exact preservation and 5 descriptive controls). Results:
+The initial local verification produced **35 passing JavaScript tests and 11 passing Python tests**. The evaluation used 20 manually labeled, invented lines (15 required exact preservation and 5 descriptive controls). Results:
 
 | Synthetic check | Result |
 | --- | ---: |
@@ -132,8 +142,8 @@ Readability estimates on the three fictional sample notes:
 | Sample | Source grade | Parent grade | Kid grade | Flagged lines retained |
 | --- | ---: | ---: | ---: | ---: |
 | Discharge note | 10.8 | 7.6 | 7.2 | 3/3 |
-| Lab description | 7.5 | 6.7 | 6.2 | 2/2 |
-| Clinic summary | 9.8 | 6.3 | 3.8 | 2/2 |
+| Lab description | 7.5 | 5.8 | 6.1 | 2/2 |
+| Clinic summary | 9.8 | 5.5 | 3.1 | 2/2 |
 
 A Playwright browser smoke suite exercises the initial state, samples, keyboard tabs, source inspection, copy, report download, file input, mock AI consent and fallback, content escaping, and mobile layout. Install browser tooling to run it:
 

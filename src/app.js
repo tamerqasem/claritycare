@@ -1,5 +1,5 @@
-import {createLocalResult, eligibleForAI, applyAICandidates, exportReport, MAX_CHARS} from './engine.js';
-import {samples} from './samples.js';
+import {createLocalResult, eligibleForAI, applyAICandidates, exportReport, MAX_CHARS} from './engine.js?v=1.0.1';
+import {samples} from './samples.js?v=1.0.1';
 
 const $=id=>document.getElementById(id);
 const note=$('note'), formError=$('input-error'), translate=$('translate');
