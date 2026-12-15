@@ -106,3 +106,10 @@ test('report includes both audiences and source, no clinical validation claim',(
   assert.ok(report.includes(r.note));
   assert.ok(report.includes('structural, not medical fact-checking'));
 });
+test('article-aware rewrites avoid duplicate articles and retain definite wording',()=>{
+  const r=createLocalResult('The patient was evaluated for a viral upper respiratory infection.\nThe patient experienced the nasal congestion.\nA radiograph was performed.');
+  assert.equal(r.rows[0].parent,'The patient was checked for a virus infection in the upper airways.');
+  assert.equal(r.rows[0].kid,'The person was checked for a virus infection in the nose or throat.');
+  assert.equal(r.rows[1].parent,'The patient had the stuffy nose.');
+  assert.equal(r.rows[2].parent,'An X-ray image was done.');
+});

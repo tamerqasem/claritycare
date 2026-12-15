@@ -116,7 +116,7 @@ python -m unittest discover -s tests -p "test_*.py" -v
 npm run eval
 ```
 
-The initial local verification produced **33 passing JavaScript tests and 11 passing Python tests**. The evaluation used 20 manually labeled, invented lines (15 required exact preservation and 5 descriptive controls). Results:
+The initial local verification produced **34 passing JavaScript tests and 11 passing Python tests**. The evaluation used 20 manually labeled, invented lines (15 required exact preservation and 5 descriptive controls). Results:
 
 | Synthetic check | Result |
 | --- | ---: |
@@ -133,7 +133,7 @@ Readability estimates on the three fictional sample notes:
 | --- | ---: | ---: | ---: | ---: |
 | Discharge note | 10.8 | 7.6 | 7.2 | 3/3 |
 | Lab description | 7.5 | 6.7 | 6.2 | 2/2 |
-| Clinic summary | 9.8 | 6.3 | 3.7 | 2/2 |
+| Clinic summary | 9.8 | 6.3 | 3.8 | 2/2 |
 
 A Playwright browser smoke suite exercises the initial state, samples, keyboard tabs, source inspection, copy, report download, file input, mock AI consent and fallback, content escaping, and mobile layout. Install browser tooling to run it:
 

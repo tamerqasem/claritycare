@@ -89,7 +89,23 @@ function adaptCase(original,replacement) {
   return /^[A-Z]/.test(original) ? replacement.charAt(0).toUpperCase()+replacement.slice(1) : replacement;
 }
 function rewrite(source,audience) {
-  return source.replace(termRegex(), m=>adaptCase(m,termMap.get(m.toLowerCase())[audience]));
+  // Include an immediately preceding article when matching a glossary term.
+  // Negative lookbehind avoids changing a word inside a larger token.
+  const pattern=new RegExp('(?<![\\p{L}\\p{N}])(?:(a|an|the)\\s+)?(' + termPattern + ')(?![\\p{L}\\p{N}])','giu');
+  return source.replace(pattern,(match,article,term)=>{
+    const replacement=termMap.get(term.toLowerCase())[audience];
+    if(!article)return adaptCase(term,replacement);
+    if(replacement===termMap.get(term.toLowerCase()).term)return match;
+    const introduced=replacement.match(/^(a|an|the)\s+(.+)$/i);
+    let phrase;
+    if(article.toLowerCase()==='the')phrase='the '+(introduced?introduced[2]:replacement);
+    else if(introduced)phrase=replacement;
+    else {
+      const indefinite=/^(?:[aeiou]|x-ray)/i.test(replacement)?'an':'a';
+      phrase=indefinite+' '+replacement;
+    }
+    return adaptCase(match,phrase);
+  });
 }
 export function words(text) { return text.match(/[\p{L}\p{N}]+(?:['’.-][\p{L}\p{N}]+)*/gu) || []; }
 const SYLLABLE_EXCEPTIONS = {the:1,our:1,are:1,blood:1,white:1,one:1,two:1,three:1,people:2,patient:2,patients:2,medicine:3,fire:1,every:2,table:2,little:2,oxygen:3,pulmonary:4,hemoglobin:4,platelets:2,clinician:3};
