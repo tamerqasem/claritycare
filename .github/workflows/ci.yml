@@ -1,0 +1,33 @@
+name: ClarityCare CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: JavaScript unit tests
+        run: npm test
+      - name: Python API and server tests
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Synthetic labeled safety evaluation
+        run: npm run eval
+      - name: Install browser test tooling
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Browser integration checks
+        run: python tests/browser_smoke.py
